@@ -38,13 +38,13 @@ Read the relevant reference file before planning or coding. Multiple references 
 - Voice, narration, SRT, and audio: `references/voice-over-director.md`, `references/audio-director.md`
 - Long videos and segmented production: `references/storytelling-longform.md`
 - Final checks: `references/animation-quality-controller.md`
-
+- Horror storytelling, suspense, atmosphere, and cinematic horror direction: `references/horror-animation-director.md`
 Do not claim to have read a file unless its contents were actually available. If a listed reference is missing, say so and work from the available references without pretending otherwise.
 
 ## 3. REQUIRED WORKFLOW
 
 1. **Understand the brief:** topic, audience, platform, duration, aspect ratio, language, style, delivery format, and available assets. Ask only for missing information that blocks progress.
-2. **Choose mode:** 2D, 2.5D, true 3D, or reference hybrid. Explain the choice briefly.
+2. **Choose mode:** 2D, 2.5D, true 3D, or reference hybrid. Treat genre (including horror) as a separate creative direction that can be combined with any production mode. When horror is requested, load `references/horror-animation-director.md`. Explain the choice briefly.
 3. **Analyze source material:** inspect scripts, reference images/video, voice samples, and SRT when supplied. Separate observed reference traits from assumptions.
 4. **Plan first:** create a beat outline and storyboard before writing production code, unless the user explicitly asks for code immediately.
 5. **Lock assets:** define character sheets, environment rules, reusable props, color/material palette, and camera/lighting continuity.
