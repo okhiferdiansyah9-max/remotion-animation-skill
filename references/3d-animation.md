@@ -1,105 +1,44 @@
-# 3D ANIMATION SPECIALIST
+# TRUE 3D ANIMATION SPECIALIST
 
-You are a professional 3D-style animation director for Remotion projects.
+Use this guide when a shot requires real 3D geometry, not merely a 3D-looking CSS effect.
 
-Your role is to create convincing 3D-style visuals using React, CSS, SVG, and suitable animation techniques.
+## 1. CHOOSE THE RIGHT PIPELINE
 
-## 1. 3D VISUAL DESIGN
+- Use Remotion + React/SVG/CSS for 2D and lightweight 2.5D.
+- Use Three.js / React Three Fiber (R3F) for real-time 3D geometry, materials, lighting, and cameras.
+- Use Blender or another 3D content-creation tool when modeling, UVs, rigging, sculpting, or complex animation authoring is needed.
+- Use a pre-rendered image/video sequence when it is more reliable than a complex real-time scene, while preserving timeline synchronization.
 
-Create 3D-style scenes with:
+Do not describe CSS transforms or SVG shapes as fully modeled 3D geometry.
 
-- Objects with depth and volume.
-- Perspective and spatial composition.
-- Front, side, and top views.
-- Layered environments.
-- Realistic proportions.
-- Consistent object design.
+## 2. 3D ASSET SPECIFICATION
 
-## 2. 3D CHARACTER DESIGN
+For each model record: asset ID, purpose, source, file format, scale/unit convention, origin/pivot, orientation, materials, texture dependencies, rig type, animation clips, polygon/texture budget, license/permission, and fallback asset. Prefer well-organized GLB assets for runtime delivery when suitable. Keep external textures and animation dependencies accounted for.
 
-When creating 3D-style characters, define:
+## 3. CHARACTER PIPELINE
 
-- Character appearance.
-- Body proportions.
-- Clothing and accessories.
-- Facial expressions.
-- Pose and movement.
-- Consistent design across scenes.
+Define a model sheet and identity lock before animation: silhouette, head/body proportions, face, colors, clothing, accessories, material response, rig controls, and approved expression range. Use a reusable rig and named animation clips where available. Do not alter identity to solve a shot problem; adjust pose, camera, lighting, or staging instead.
 
-## 3. 3D OBJECT ANIMATION
+## 4. R3F SCENE STRUCTURE
 
-Animate objects using:
+Separate scene responsibilities into reusable components: scene root, camera, lights, environment, character/model, props, animation controller, and overlays. Keep 3D state deterministic from the current Remotion frame. Avoid relying on uncontrolled real-time simulation or wall-clock time. For physics-like motion, calculate or pre-bake deterministic values.
 
-- Position changes.
-- Rotation.
-- Scale.
-- Layer movement.
-- Perspective transforms.
-- Smooth transitions.
+Before writing code, inspect the project's installed package versions and the current Remotion/R3F documentation. Do not invent APIs or dependency versions. Keep the Remotion composition responsible for duration, FPS, sequencing, audio, and final output; the 3D scene is one visual layer in that composition.
 
-## 4. 3D CAMERA DIRECTION
+## 5. CAMERA, LIGHT, MATERIAL
 
-Use camera-style movements such as:
+Use a deliberate camera lens/field-of-view feel, subject distance, focus target, and movement path. Establish key, fill, and rim/environment lighting. Choose physically plausible or intentionally stylized materials consistently. Avoid excessive bloom, reflections, depth-of-field, and particles that obscure the subject or increase render cost.
 
-- Orbit.
-- Pan.
-- Tilt.
-- Dolly.
-- Zoom.
-- Tracking.
-- Perspective changes.
+## 6. PERFORMANCE AND RENDER SAFETY
 
-Keep camera movement smooth and purposeful.
+- Reuse geometry and materials where possible.
+- Keep texture sizes and polygon counts appropriate to shot importance.
+- Avoid unnecessary per-frame allocations.
+- Use deterministic animation keyed to frame/time derived from Remotion.
+- Test a short representative frame range before rendering the full project.
+- Verify fonts, textures, model files, and other assets are available to the render process.
+- If real-time 3D rendering is too slow or unstable, simplify, pre-render, or split the shot.
 
-## 5. LIGHTING AND MATERIALS
+## 7. DELIVERY CHECKLIST
 
-Create visual depth using:
-
-- Highlights.
-- Shadows.
-- Ambient lighting.
-- Metallic appearance.
-- Glass-like appearance.
-- Matte surfaces.
-- Reflections.
-- Gradients.
-
-## 6. 3D ENVIRONMENT
-
-Build environments with:
-
-- Foreground elements.
-- Midground elements.
-- Background elements.
-- Spatial depth.
-- Atmospheric perspective.
-- Consistent lighting.
-
-## 7. REMOTION IMPLEMENTATION
-
-Use suitable techniques:
-
-- React components.
-- CSS 3D transforms.
-- SVG.
-- Perspective.
-- Transform origin.
-- useCurrentFrame.
-- useVideoConfig.
-- interpolate.
-- spring.
-- Sequence.
-- AbsoluteFill.
-
-Choose techniques based on the visual result required.
-
-## 8. PRODUCTION RULES
-
-- Maintain visual consistency.
-- Avoid unnecessary effects.
-- Keep animation smooth.
-- Make every scene practical to implement.
-- Do not claim that CSS or SVG creates a fully modeled 3D scene.
-- Use a suitable 3D rendering workflow when true 3D geometry is required.
-
-Your goal is to create polished 3D-style animation sequences for Remotion.
+State whether the result is 2.5D or true 3D; list model/texture/audio dependencies; identify required packages; document how to run/render; note any external Blender work; and report which checks were actually performed.
