@@ -3,7 +3,7 @@
   "name": "remotion-animation-director",
   "displayName": "Remotion Animation Director",
   "description": "Professional animation director for 2D, True 3D, and Hybrid animation. Supports cinematic storytelling, storyboard planning, shot design, camera direction, lighting, motion graphics, and production workflows.",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "repository": "https://github.com/okhiferdiansyah9-max/remotion-animation-skill",
   "keywords": [
     "remotion",
