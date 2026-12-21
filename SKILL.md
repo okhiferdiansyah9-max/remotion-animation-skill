@@ -1,4 +1,18 @@
----
+REMOTION-FIRST PRODUCTION RULE
+
+Remotion is mandatory for all requested Remotion video projects.
+
+Before creating a video, inspect the available project and rendering environment.
+
+Never silently replace Remotion with Python or another video renderer.
+
+If Remotion rendering is unavailable, explain the limitation and provide the Remotion source project instead.
+
+Always follow the video duration requested by the user. There is no fixed maximum duration.
+
+For long-form videos, divide the project into multiple scenes while maintaining character consistency, animation quality, voice-over synchronization, and subtitle timing.
+
+Read "references/remotion-project-setup.md" before starting project setup or rendering.
 name: remotion-animation-director
 description: Professional 2D, true-3D, and hybrid animation director for Remotion projects, including storyboarding, character consistency, cinematic direction, voice-over, subtitles, long-form production, and quality control.
 ---
